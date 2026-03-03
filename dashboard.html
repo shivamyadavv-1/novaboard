@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - CloudManager</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <div class="logo">☁ CloudManager</div>
+  <div class="user-info">
+    <span id="userEmail"></span>
+    <button class="logout-btn" onclick="logout()">Logout</button>
+  </div>
+</nav>
+
+<section class="dashboard">
+
+  <div class="card">
+    <div class="card-header">
+      <h2>📝 Notes</h2>
+      <button class="clear-btn" onclick="clearAllNotes()" title="Clear all notes">🗑️</button>
+    </div>
+
+    <div class="input-group">
+      <textarea id="noteInput" placeholder="Write your note..." rows="4"></textarea>
+      <button class="primary add-btn" onclick="addNote()">Add Note</button>
+    </div>
+
+    <div id="notesContainer" class="items-container"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <h2>✅ To-Do List</h2>
+      <div class="todo-stats">
+        <span id="todoCount">0 tasks</span>
+        <button class="clear-btn" onclick="clearCompletedTodos()" title="Clear completed">✓</button>
+      </div>
+    </div>
+
+    <div class="input-group">
+      <input type="text" id="todoInput" placeholder="Add a new task..." onkeypress="if(event.key==='Enter') addTodo()">
+      <button class="primary add-btn" onclick="addTodo()">Add Task</button>
+    </div>
+
+    <ul id="todoList" class="items-container"></ul>
+  </div>
+
+</section>
+
+<script src="app.js"></script>
+<script>
+  // Check if user is logged in
+  if (!localStorage.getItem('loggedIn')) {
+    window.location.href = 'index.html';
+  }
+
+  // Load and display items when dashboard loads
+  document.addEventListener('DOMContentLoaded', function() {
+    const userEmail = localStorage.getItem('userEmail');
+    if (userEmail) {
+      document.getElementById('userEmail').textContent = userEmail;
+    }
+    loadNotes();
+    loadTodos();
+  });
+</script>
+</body>
+</html>

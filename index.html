@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NovaBoard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-orb orb-a"></div>
+  <div class="bg-orb orb-b"></div>
+  <div class="bg-grid"></div>
+
+  <section id="authView" class="auth-view">
+    <div class="auth-card glass">
+      <div class="brand-head">
+        <div class="brand-mark">✦</div>
+        <div>
+          <h1>NovaBoard</h1>
+          <p>Focus. Plan. Ship.</p>
+        </div>
+      </div>
+
+      <div class="auth-toggle" id="authToggle">
+        <button type="button" class="mode-btn active" data-mode="login">Login</button>
+        <button type="button" class="mode-btn" data-mode="signup">Sign Up</button>
+      </div>
+
+      <form id="authForm" class="auth-form" novalidate>
+        <div class="field-wrap">
+          <input id="authEmail" type="email" required placeholder=" " autocomplete="email" />
+          <label for="authEmail">Email</label>
+        </div>
+
+        <div class="field-wrap">
+          <input id="authPassword" type="password" required minlength="6" placeholder=" " autocomplete="current-password" />
+          <label for="authPassword">Password</label>
+        </div>
+
+        <button class="btn primary full" type="submit" id="authSubmitBtn">Login</button>
+        <p id="authError" class="auth-error" aria-live="polite"></p>
+        <button type="button" id="forgotPasswordLink" class="link-btn">Forgot Password?</button>
+      </form>
+    </div>
+
+    <div id="forgotModal" class="modal hidden">
+      <div class="modal-overlay"></div>
+      <div class="modal-content glass">
+        <button type="button" class="modal-close" id="modalClose">×</button>
+        <h3>Reset Password</h3>
+        <p class="text-secondary">Enter your email to reset your password</p>
+        
+        <form id="forgotForm" novalidate>
+          <div class="field-wrap">
+            <input id="forgotEmail" type="email" required placeholder=" " autocomplete="email" />
+            <label for="forgotEmail">Email</label>
+          </div>
+          <button class="btn primary full" type="submit">Find Account</button>
+          <p id="forgotError" class="auth-error" aria-live="polite"></p>
+        </form>
+
+        <form id="resetPasswordForm" class="hidden" novalidate>
+          <p class="success-msg" id="resetSuccess"></p>
+          <div class="field-wrap">
+            <input id="resetNewPassword" type="password" required minlength="6" placeholder=" " />
+            <label for="resetNewPassword">New Password</label>
+          </div>
+          <div class="field-wrap">
+            <input id="resetConfirmPassword" type="password" required minlength="6" placeholder=" " />
+            <label for="resetConfirmPassword">Confirm Password</label>
+          </div>
+          <button class="btn primary full" type="submit">Update Password</button>
+          <p id="resetError" class="auth-error" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <div id="appView" class="app-shell hidden">
+    <aside class="sidebar glass" id="sidebar">
+      <div class="sidebar-top">
+        <div class="brand-head compact">
+          <div class="brand-mark">✦</div>
+          <div>
+            <h2>NovaBoard</h2>
+            <p id="userEmailLabel">user@email.com</p>
+          </div>
+        </div>
+
+        <nav class="nav" id="nav">
+          <span id="activeIndicator" class="active-indicator"></span>
+          <button type="button" class="nav-item active" data-page="dashboard">Dashboard</button>
+          <button type="button" class="nav-item" data-page="notes">Notes</button>
+          <button type="button" class="nav-item" data-page="tasks">Tasks</button>
+          <button type="button" class="nav-item" data-page="focus">Focus Mode</button>
+        </nav>
+      </div>
+
+      <div class="sidebar-bottom">
+        <button type="button" id="themeToggle" class="theme-toggle">
+          <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          <span id="themeLabel">Light mode</span>
+        </button>
+        <button type="button" id="logoutBtn" class="btn ghost full">Logout</button>
+      </div>
+    </aside>
+
+    <main class="content" id="content">
+      <header class="topbar glass">
+        <div>
+          <h2 id="pageTitle">Dashboard</h2>
+          <p id="pageSubtitle">Your daily command center.</p>
+        </div>
+      </header>
+
+      <section id="page-dashboard" class="page active">
+        <div class="dashboard-grid">
+          <article class="card glass ring-card">
+            <h3>Completion</h3>
+            <div class="ring-wrap">
+              <svg class="progress-ring" width="180" height="180" viewBox="0 0 180 180">
+                <defs>
+                  <linearGradient id="ringGradient" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#4f8cff" />
+                    <stop offset="100%" stop-color="#8a63ff" />
+                  </linearGradient>
+                </defs>
+                <circle class="ring-bg" cx="90" cy="90" r="70"></circle>
+                <circle class="ring-progress" cx="90" cy="90" r="70"></circle>
+              </svg>
+              <div class="ring-center">
+                <strong id="completionPercent">0%</strong>
+                <small>Done</small>
+              </div>
+            </div>
+          </article>
+
+          <article class="card glass stat-card"><h4>Total Tasks</h4><p id="statTotal">0</p></article>
+          <article class="card glass stat-card"><h4>Completed</h4><p id="statCompleted">0</p></article>
+          <article id="streakCard" class="card glass stat-card"><h4>Streak</h4><p><span id="statStreak">0</span> days</p></article>
+        </div>
+      </section>
+
+      <section id="page-notes" class="page">
+        <div class="panel glass">
+          <h3>Notes</h3>
+          <form id="noteForm" class="stack-sm">
+            <input id="noteTitle" type="text" maxlength="80" placeholder="Title" required />
+            <textarea id="noteContent" rows="4" maxlength="800" placeholder="Write your note..." required></textarea>
+            <button class="btn primary" type="submit">Add Note</button>
+          </form>
+        </div>
+
+        <div class="panel glass">
+          <div class="toolbar"><input id="noteSearch" type="search" placeholder="Search notes..." /></div>
+          <div id="notesList" class="notes-grid"></div>
+        </div>
+      </section>
+
+      <section id="page-tasks" class="page">
+        <div class="panel glass">
+          <h3>Tasks</h3>
+          <form id="taskForm" class="task-form">
+            <input id="taskText" type="text" maxlength="140" placeholder="Task" required />
+            <select id="taskPriority">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+            </select>
+            <input id="taskDue" type="date" required />
+            <button class="btn primary" type="submit">Add Task</button>
+          </form>
+        </div>
+
+        <div class="panel glass">
+          <div class="toolbar split">
+            <div class="filter-group" id="taskFilters">
+              <button type="button" class="filter active" data-filter="all">All</button>
+              <button type="button" class="filter" data-filter="completed">Completed</button>
+              <button type="button" class="filter" data-filter="pending">Pending</button>
+              <button type="button" class="filter" data-filter="today">Today</button>
+            </div>
+          </div>
+          <ul id="taskList" class="task-list"></ul>
+        </div>
+      </section>
+
+      <section id="page-focus" class="page">
+        <div class="focus-wrap glass">
+          <h3>Focus Mode</h3>
+          <p>Today only + Pomodoro</p>
+          <ul id="focusTodayList" class="focus-task-list"></ul>
+
+          <div id="timerWrap" class="timer-wrap">
+            <svg class="timer-ring-svg" width="260" height="260" viewBox="0 0 260 260">
+              <defs>
+                <linearGradient id="timerGradient" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#4f8cff" />
+                  <stop offset="100%" stop-color="#8a63ff" />
+                </linearGradient>
+              </defs>
+              <circle class="timer-bg" cx="130" cy="130" r="100"></circle>
+              <circle class="timer-progress" cx="130" cy="130" r="100"></circle>
+            </svg>
+            <div class="timer-center">
+              <strong id="timerValue">25:00</strong>
+              <small id="timerModeLabel">Work</small>
+            </div>
+          </div>
+
+          <div class="timer-controls">
+            <button type="button" id="timerStart" class="btn primary">Start</button>
+            <button type="button" id="timerPause" class="btn ghost">Pause</button>
+            <button type="button" id="timerReset" class="btn ghost">Reset</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="confettiLayer" class="confetti-layer" aria-hidden="true"></div>
+  <script src="script.js"></script>
+</body>
+</html>
